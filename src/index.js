@@ -4,6 +4,7 @@ const {
   desconectarBaseDatos,
 } = require("./config/base-datos");
 const { crearServicioReservasMongo } = require("./servicios/reservas-mongo");
+const { Usuario } = require("./modelos/usuario");
 const { crearApp } = require("./app");
 
 const salasPermitidas = ["Sala Norte", "Sala Sur", "Sala Multimedia"];
@@ -14,6 +15,7 @@ async function main() {
   const { puerto, formatoRegistro } = leerConfiguracion();
 
   await conectarBaseDatos();
+  await Usuario.init();
 
   const servicioReservas = crearServicioReservasMongo({
     salasPermitidas,

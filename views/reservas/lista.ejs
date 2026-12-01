@@ -1,9 +1,11 @@
 <section class="lista-reservas">
     <h1><%= seccion %></h1>
 
-    <p>
-        <a class="boton" href="/reservas/nueva">Nueva reserva</a>
-    </p>
+    <% if (usuario) { %>
+        <p>
+            <a class="boton" href="/reservas/nueva">Nueva reserva</a>
+        </p>
+    <% } %>
 
     <form action="/reservas" method="GET" class="formulario-busqueda">
         <div>

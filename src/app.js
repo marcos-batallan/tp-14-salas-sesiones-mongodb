@@ -12,9 +12,12 @@ const { crearManejadorErrores } = require("./middleware/errores");
 const { crearControladorReservas } = require("./controladores/reservas");
 const { crearRouterReservas } = require("./rutas/reservas");
 const { crearRouterReservasApi } = require("./rutas/reservas-api");
+const { crearRouterAuth, crearRouterAuthApi } = require("./rutas/auth");
+const { crearSesion, compartirUsuario } = require("./config/sesion");
 
 function crearApp({ servicioReservas, formatoRegistro }) {
   const app = express();
+  app.locals.usuario = null;
   const controlador = crearControladorReservas(servicioReservas);
   const validarReserva = crearValidadorReserva(servicioReservas);
 
@@ -29,6 +32,10 @@ function crearApp({ servicioReservas, formatoRegistro }) {
   app.use(express.static(path.join(__dirname, "..", "public")));
   app.use(express.urlencoded({ extended: false }));
   app.use(express.json());
+  app.use(crearSesion());
+  app.use(compartirUsuario);
+  app.use("/auth", crearRouterAuth());
+  app.use("/api/auth", crearRouterAuthApi());
 
   app.get("/", (req, res) => {
     res.render("inicio", { titulo: "Inicio" });

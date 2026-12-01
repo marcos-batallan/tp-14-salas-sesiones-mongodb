@@ -1,10 +1,36 @@
 <header class="encabezado">
-    <a class="salas" href="/">
-        <img src="/img/salas-estudio.svg" alt="imagen de sala de estudio" width="48" height="48">
-        <span>Reservas de Salas de Estudio</span>
-    </a>
-    <nav aria-label="Navegación principal">
-        <a href="/reservas">Ver reservas</a>
+  <a class="salas" href="/">
+    <img
+      src="/img/salas-estudio.svg"
+      alt="imagen de sala de estudio"
+      width="48"
+      height="48"
+    >
+    <span>Reservas de Salas de Estudio</span>
+  </a>
+
+  <nav aria-label="Navegación principal">
+    <div class="enlaces-navegacion">
+      <a href="/reservas">Ver reservas</a>
+
+      <% if (usuario) { %>
         <a href="/reservas/nueva">Reservar una sala</a>
-    </nav>
+      <% } %>
+
+      <% if (usuario) { %>
+        <form action="/auth/salir" method="post">
+          <button type="submit">Cerrar sesión</button>
+        </form>
+      <% } else { %>
+        <a href="/auth/login">Iniciar sesión</a>
+        <a href="/auth/registro">Crear cuenta</a>
+      <% } %>
+    </div>
+
+    <% if (usuario) { %>
+      <span class="estado-sesion">
+        Sesión iniciada: <%= usuario.email %>
+      </span>
+    <% } %>
+  </nav>
 </header>

@@ -24,17 +24,19 @@
         <dd><%= reserva.estado %></dd>
     </dl>
 
-    <p>
-        <a href="/reservas/<%= reserva.id %>/editar">Editar reserva</a>
-    </p>
+    <% if (usuario) { %>
+        <p>
+            <a href="/reservas/<%= reserva.id %>/editar">Editar reserva</a>
+        </p>
 
-    <p>
-        <a href="/reservas/<%= reserva.id %>/estado">Cambiar estado</a>
-    </p>
+        <p>
+            <a href="/reservas/<%= reserva.id %>/estado">Cambiar estado</a>
+        </p>
 
-    <p>
-        <a href="/reservas/<%= reserva.id %>/eliminar">Eliminar reserva</a>
-    </p>
+        <p>
+            <a href="/reservas/<%= reserva.id %>/eliminar">Eliminar reserva</a>
+        </p>
+    <% } %>
 
     <p>
         <a href="/reservas">Volver al listado de reservas</a>

@@ -1,5 +1,5 @@
 const express = require("express");
-
+const { exigirSesion } = require("../middleware/autenticacion");
 const { prepararAreaReservas } = require("../middleware/reservas");
 
 function crearRouterReservas(controladorReservas, validarReserva) {
@@ -9,22 +9,48 @@ function crearRouterReservas(controladorReservas, validarReserva) {
 
   router.get("/", controladorReservas.listarReservas);
 
-  router.get("/nueva", controladorReservas.mostrarNuevaReserva);
+  router.get("/nueva", exigirSesion, controladorReservas.mostrarNuevaReserva);
 
-  router.get("/:id/editar", controladorReservas.mostrarEditarReserva);
-  router.post("/:id/editar", controladorReservas.guardarEditarReserva);
+  router.get(
+    "/:id/editar",
+    exigirSesion,
+    controladorReservas.mostrarEditarReserva,
+  );
+  router.post(
+    "/:id/editar",
+    exigirSesion,
+    controladorReservas.guardarEditarReserva,
+  );
 
-  router.get("/:id/estado", controladorReservas.mostrarEstadoReserva);
-  router.post("/:id/estado", controladorReservas.guardarEstadoReserva);
+  router.get(
+    "/:id/estado",
+    exigirSesion,
+    controladorReservas.mostrarEstadoReserva,
+  );
+  router.post(
+    "/:id/estado",
+    exigirSesion,
+    controladorReservas.guardarEstadoReserva,
+  );
 
   router.get(
     "/:id/eliminar",
+    exigirSesion,
     controladorReservas.mostrarConfirmacionEliminarReserva,
   );
-  router.post("/:id/eliminar", controladorReservas.guardarEliminarReserva);
+  router.post(
+    "/:id/eliminar",
+    exigirSesion,
+    controladorReservas.guardarEliminarReserva,
+  );
 
   router.get("/:id", controladorReservas.mostrarDetalleReserva);
-  router.post("/", validarReserva, controladorReservas.crearReserva);
+  router.post(
+    "/",
+    exigirSesion,
+    validarReserva,
+    controladorReservas.crearReserva,
+  );
 
   return router;
 }
